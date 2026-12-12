@@ -1,35 +1,45 @@
 import { useState } from "react";
 
+function PackingList({ items }) {
+  if (items.length === 0) {
+    return <p>Your packing list is empty.</p>;
+  }
+
+  return (
+    <ul>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
 function App() {
-  // Create state
-  const [count, setCount] = useState(0);
+  const [packed, setPacked] = useState(false);
 
-  // Increase counter
-  function handleIncrease() {
-    setCount((currentCount) => currentCount + 1);
-  }
-
-  // Decrease counter
-  function handleDecrease() {
-    setCount((currentCount) => currentCount - 1);
-  }
-
-  // Reset counter
-  function handleReset() {
-    setCount(0);
+  function handleToggle() {
+    setPacked((currentPacked) => !currentPacked);
   }
 
   return (
     <div>
-      <h1>My React Counter</h1>
+      <h1>My Packing List</h1>
 
-      <h2>Count: {count}</h2>
+      <h2>Travel Bag</h2>
 
-      <button onClick={handleIncrease}>Increase</button>
+      {packed ? (
+        <p>This item is packed!</p>
+      ) : (
+        <p>This item is not packed yet.</p>
+      )}
 
-      <button onClick={handleDecrease}>Decrease</button>
+      {packed && <p>✅ Ready for your trip!</p>}
 
-      <button onClick={handleReset}>Reset</button>
+      <button onClick={handleToggle}>
+        {packed ? "Unpack Item" : "Pack Item"}
+      </button>
+
+      <PackingList items={[]} />
     </div>
   );
 }
