@@ -1,45 +1,55 @@
 import { useState } from "react";
 
-function PackingList({ items }) {
-  if (items.length === 0) {
-    return <p>Your packing list is empty.</p>;
-  }
-
+function Item({ item, onToggle, onRemove }) {
   return (
-    <ul>
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
+    <li>
+      <input
+        type="checkbox"
+        checked={item.packed}
+        onChange={() => onToggle(item.id)}
+      />
+
+      <span>{item.description}</span>
+
+      <button onClick={() => onRemove(item.id)}>Remove</button>
+    </li>
   );
 }
 
 function App() {
-  const [packed, setPacked] = useState(false);
+  const [items, setItems] = useState([
+    { id: 1, description: "Clothes", packed: false },
+    { id: 2, description: "Shoes", packed: false },
+    { id: 3, description: "Toothbrush", packed: true },
+    { id: 4, description: "Passport", packed: false },
+  ]);
 
-  function handleToggle() {
-    setPacked((currentPacked) => !currentPacked);
+  function handleToggle(id) {
+    setItems((currentItems) =>
+      currentItems.map((item) =>
+        item.id === id ? { ...item, packed: !item.packed } : item,
+      ),
+    );
+  }
+
+  function handleRemove(id) {
+    setItems((currentItems) => currentItems.filter((item) => item.id !== id));
   }
 
   return (
     <div>
-      <h1>My Packing List</h1>
+      <h1>My Travel Packing List</h1>
 
-      <h2>Travel Bag</h2>
-
-      {packed ? (
-        <p>This item is packed!</p>
-      ) : (
-        <p>This item is not packed yet.</p>
-      )}
-
-      {packed && <p>✅ Ready for your trip!</p>}
-
-      <button onClick={handleToggle}>
-        {packed ? "Unpack Item" : "Pack Item"}
-      </button>
-
-      <PackingList items={[]} />
+      <ul>
+        {items.map((item) => (
+          <Item
+            key={item.id}
+            item={item}
+            onToggle={handleToggle}
+            onRemove={handleRemove}
+          />
+        ))}
+      </ul>
     </div>
   );
 }
