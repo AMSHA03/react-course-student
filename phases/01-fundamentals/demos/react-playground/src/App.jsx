@@ -1,31 +1,23 @@
-import CourseCard from "./CourseCard";
-
-import "./App.css";
-
-function App() {
+function TripControls({ onChoose }) {
   return (
-    <>
-      <h1>My Learning Courses</h1>
+    <div>
+      <button onClick={() => onChoose("back")}> Back</button>
 
-      <CourseCard
-        title="React for Beginners"
-        topic="Introduction to React"
-        lessonCount={5}
-      />
-
-      <CourseCard
-        title="Introduction to props"
-        topic="Argument"
-        lessonCount={10}
-      />
-
-      <CourseCard
-        title="Css for Beginners"
-        topic="Styling and Layout"
-        lessonCount={15}
-      />
-    </>
+      <button onClick={() => onChoose("Forward")}> Forward</button>
+    </div>
   );
 }
 
+function App() {
+  function handleDirection(direction) {
+    console.log("Selected direction", direction);
+  }
+  return (
+    <div>
+      <h1>My Trip Controls</h1>
+
+      <TripControls onChoose={handleDirection} />
+    </div>
+  );
+}
 export default App;
