@@ -1,23 +1,37 @@
-function TripControls({ onChoose }) {
-  return (
-    <div>
-      <button onClick={() => onChoose("back")}> Back</button>
-
-      <button onClick={() => onChoose("Forward")}> Forward</button>
-    </div>
-  );
-}
+import { useState } from "react";
 
 function App() {
-  function handleDirection(direction) {
-    console.log("Selected direction", direction);
+  // Create state
+  const [count, setCount] = useState(0);
+
+  // Increase counter
+  function handleIncrease() {
+    setCount((currentCount) => currentCount + 1);
   }
+
+  // Decrease counter
+  function handleDecrease() {
+    setCount((currentCount) => currentCount - 1);
+  }
+
+  // Reset counter
+  function handleReset() {
+    setCount(0);
+  }
+
   return (
     <div>
-      <h1>My Trip Controls</h1>
+      <h1>My React Counter</h1>
 
-      <TripControls onChoose={handleDirection} />
+      <h2>Count: {count}</h2>
+
+      <button onClick={handleIncrease}>Increase</button>
+
+      <button onClick={handleDecrease}>Decrease</button>
+
+      <button onClick={handleReset}>Reset</button>
     </div>
   );
 }
+
 export default App;
